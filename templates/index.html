@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b13">
+  <title>Imagine AI — Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">✳</span><span>imagine<span class="brand-ai">.ai</span></span></a>
+    <div class="top-right"><span class="status-dot"></span><span id="apiStatus">Checking AI engine</span><span class="model-pill">FLUX.1 · Schnell</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span></span> YOUR CREATIVE SPACE</div>
+      <h1>Dream it.<br><span>Prompt it.</span></h1>
+      <p class="intro-copy">Turn the ideas in your head into visuals worth looking at. Your imagination is the only limit.</p>
+      <div class="mini-stats"><div><strong>01</strong><small>Write a prompt</small></div><i></i><div><strong>02</strong><small>Generate with AI</small></div><i></i><div><strong>03</strong><small>Save your creation</small></div></div>
+    </section>
+
+    <section class="studio-card">
+      <div class="card-heading"><div><span class="section-kicker">IMAGE GENERATOR</span><h2>Create something amazing</h2></div><div class="sparkle">✦</div></div>
+      <label for="prompt">Describe the image you want</label>
+      <div class="prompt-wrap">
+        <textarea id="prompt" maxlength="1000" placeholder="A dreamy glass greenhouse floating above the clouds at golden hour, cinematic lighting, ultra detailed..."></textarea>
+        <div class="prompt-bottom"><span id="charCount">0 / 1000</span><button class="clear-btn" id="clearBtn" type="button">Clear</button></div>
+      </div>
+      <div class="suggestion-heading"><span>NEED A LITTLE INSPIRATION?</span><span>Tap to use</span></div>
+      <div class="suggestions">
+        <button class="chip" data-prompt="A tiny cozy bookstore on a rainy evening, warm golden lights, cinematic photography">☂ Cozy bookstore</button>
+        <button class="chip" data-prompt="A futuristic city in the clouds at sunset, sleek architecture, dreamy sci-fi concept art">✧ Future city</button>
+        <button class="chip" data-prompt="A magical garden with glowing flowers and fireflies, fantasy art, rich details">❀ Magic garden</button>
+        <button class="chip" data-prompt="A luxury perfume bottle on a reflective marble surface, editorial product photography">◇ Product shot</button>
+      </div>
+      <button class="generate-btn" id="generateBtn"><span class="btn-icon">✦</span><span id="buttonText">Generate image</span><span class="btn-arrow">↗</span></button>
+      <p class="fine-print">Powered by Cloudflare Workers AI · FLUX.1-schnell</p>
+      <div class="error-box" id="errorBox" role="alert"></div>
+    </section>
+
+    <section class="result-section">
+      <div class="result-heading"><div><span class="section-kicker">YOUR CANVAS</span><h2>Creation preview</h2></div><span class="latest-label"><span></span> LATEST RESULT</span></div>
+      <div class="preview" id="preview">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-center">✦</div><span class="float-star star-a">✧</span><span class="float-star star-b">✳</span></div>
+          <h3>Your next masterpiece awaits</h3>
+          <p>Enter a prompt above and let AI bring it to life.</p>
+        </div>
+        <img id="resultImage" alt="Your AI-generated artwork" hidden>
+        <div class="loading-state" id="loadingState" hidden><div class="loader"></div><h3>Creating your vision...</h3><p>This can take a little while. Keep this tab open.</p></div>
+      </div>
+      <div class="result-footer"><span id="resultCaption">No image generated yet</span><a class="download-btn disabled" id="downloadBtn" href="/api/download">↓ <span>Download JPG</span></a></div>
+    </section>
+    <footer><span>MADE FOR CURIOUS MINDS</span><span>Imagine more. Create more. <b>✦</b></span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
